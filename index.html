@@ -1,1 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Valentine 💖</title>
 
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    }
+
+    /* Background bunga smooth */
+    .flowers {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-image: url("https://i.ibb.co/qnQFq7H/flowers.png");
+      background-size: cover;
+      opacity: 0.25;
+      animation: floatBg 10s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes floatBg {
+      0% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.05) translateY(-15px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    /* Card utama */
+    .card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.88);
+      padding: 45px 65px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease;
+      z-index: 2;
+    }
+
+    .card h1 {
+      font-size: 2.5rem;
+      color: #ff4d6d;
+      margin: 0;
+    }
+
+    .card p {
+      font-size: 1.2rem;
+      color: #444;
+      margin-top: 15px;
+    }
+
+    .heart {
+      font-size: 3rem;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    /* Tombol Valentine */
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 20px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      background: #ff1e4d;
+      transform: scale(1.05);
+    }
+
+    /* Pesan muncul */
+    #message {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      color: #ff1e4d;
+      font-weight: bold;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Falling hearts */
+    .falling-heart {
+      position: absolute;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Musik Valentine -->
+  <audio id="valentineMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Background bunga -->
+  <div class="flowers"></div>
+
+  <!-- Card Valentine -->
+  <div class="card">
+    <div class="heart">💖</div>
+    <h1>Happy Valentine!</h1>
+    <p>Semoga hari kamu penuh cinta dan senyuman 🌹</p>
+
+    <!-- Tombol -->
+    <button onclick="showLove()">Will you be my Valentine? 💌</button>
+
+    <!-- Pesan muncul -->
+    <div id="message">Yayyy! I knew it 💕🥰</div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    function showLove() {
+      document.getElementById("message").style.display = "block";
+
+      // Play musik setelah klik
+      document.getElementById("valentineMusic").play();
+    }
+
+    /* Generate falling hearts */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("falling-heart");
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
